@@ -23,44 +23,42 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun HostSelectionDialog(viewModel: PlayViewModel = koinViewModel()) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
 
+//    var dismissed by rememberSaveable {
+//        mutableStateOf(false)
+//    }
 
-    var dismissed by rememberSaveable {
-        mutableStateOf(false)
-    }
-
-    if (!dismissed) {
-        AlertDialog(modifier = Modifier,
-            title = { Text(text = "Find host") },
-            onDismissRequest = { },
-            dismissButton = {
-                Text(
-                    text = "host server",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .padding(horizontal = 8.dp)
-                        .clickable {
-                            dismissed = true
-                            viewModel.onStartHostServer(context)
-                        },
-                )
-            },
-            confirmButton = {
-                Text(
-                    text = "discover",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .padding(horizontal = 8.dp)
-                        .clickable {
-                            dismissed = true
-                            viewModel.onStartDiscovery(context)
-                        },
-                )
-            },
-            text = {
+//    if (!dismissed) {
+    AlertDialog(modifier = Modifier,
+        title = { Text(text = "Find host") },
+        onDismissRequest = { },
+        dismissButton = {
+            Text(
+                text = "Create party",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .padding(horizontal = 8.dp)
+                    .clickable {
+//                            dismissed = true
+                        viewModel.onStartHostServer(context)
+                    },
+            )
+        },
+        confirmButton = {
+            Text(
+                text = "Join party",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .padding(horizontal = 8.dp)
+                    .clickable {
+//                            dismissed = true
+                        viewModel.onStartDiscovery(context)
+                    },
+            )
+        },
+        text = {
 /*
                 LazyColumn(modifier = Modifier.padding(horizontal = 16.dp)) {
                     items() {
@@ -68,8 +66,7 @@ fun HostSelectionDialog(viewModel: PlayViewModel = koinViewModel()) {
                     }
                 }
 */
-            })
-    }
+        })
 }
 
 @Composable
